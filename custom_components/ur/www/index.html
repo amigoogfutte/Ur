@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10151F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ur">
+<title>Ur</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+:root{color-scheme:dark;--bg:#10151f;--card:#1a2130;--line:#2c3649;--ink:#f4efe3;--mut:#9ba7bb;--or:#ff6b3d;--orink:#1c0b04;--fri:#5b8def;--ok:#7fd6a4;--warn:#ffc46b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+main{max-width:620px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) max(4vw,16px) calc(40px + env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.top{display:flex;align-items:flex-start}.top .sp{flex:1}
+.gear{border:0;background:none;min-width:44px;min-height:44px;font-size:23px;line-height:1}.gear small{display:block;font-size:11px;color:var(--mut);margin-top:4px}
+#ur{font-size:clamp(76px,25vw,136px);font-weight:200;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin:0}
+#dato{color:var(--mut);margin:4px 0 18px}
+.naeste{border-left:4px solid var(--or);padding:2px 0 2px 14px;margin-bottom:16px}
+.naeste b{display:block;font-size:22px;line-height:1.25}.naeste .m{color:var(--mut)}
+.stat{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--card);border-radius:12px;padding:10px 12px;font-size:15px}
+.stat span{flex:1 1 180px}.stat.ok span{color:var(--ok)}.stat.adv span{color:var(--warn)}
+h2{font-size:19px;margin:30px 0 8px;display:flex;align-items:center;justify-content:space-between}
+.btn{border:0;border-radius:10px;background:var(--or);color:var(--orink);font-weight:700;font-size:15px;padding:9px 14px;min-height:44px}
+.btn.s{background:var(--line);color:var(--ink)}.btn.slet{background:none;color:#ff8f8f}
+.al{display:flex;align-items:center;border-bottom:1px solid var(--line)}
+.al .t{flex:1;text-align:left;border:0;background:none;padding:10px 0;min-height:64px}
+.al .kl{font-size:38px;font-weight:300;line-height:1.1;font-variant-numeric:tabular-nums}.al.fra .t{opacity:.45}
+.al small{display:block;color:var(--mut);font-size:14px}
+.sw{position:relative;width:54px;height:44px;flex:none}.sw input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;z-index:1;cursor:pointer}
+.sw i{position:absolute;left:0;top:6px;width:54px;height:32px;border-radius:99px;background:var(--line);transition:background .15s}.sw i:after{content:"";position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:50%;background:var(--ink);transition:transform .15s}
+.sw input:checked+i{background:var(--or)}.sw input:checked+i:after{transform:translateX(22px)}.sw input:focus-visible+i{outline:3px solid var(--ink);outline-offset:2px}
+.mnav{display:flex;align-items:center;justify-content:space-between}.mnav button{border:0;background:none;min-width:44px;min-height:44px;font-size:24px}.mnav b{font-size:17px}
+.kal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.kal span{font-size:12px;color:var(--mut)}
+.d{border:0;border-radius:10px;background:none;min-height:46px;padding:4px 0;position:relative;font-variant-numeric:tabular-nums}
+.d.ring:after{content:"";position:absolute;left:50%;bottom:6px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--or)}
+.d.fri{background:color-mix(in srgb,var(--fri) 32%,var(--bg));text-decoration:line-through}
+.d.idag{box-shadow:inset 0 0 0 2px var(--mut)}.d:disabled{color:var(--mut);opacity:.45;cursor:default}
+.leg{color:var(--mut);font-size:14px;margin:8px 0}.leg i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--or);margin-right:5px}.leg em{display:inline-block;width:14px;height:14px;border-radius:4px;background:var(--fri);vertical-align:-2px;margin:0 5px 0 12px}
+.li{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);min-height:54px}.li button.t{flex:1;text-align:left;border:0;background:none;padding:8px 0;min-height:52px}.li small{display:block;color:var(--mut)}
+.mut{color:var(--mut)}
+.ov{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;justify-content:center;z-index:9}.ov.on{display:flex}
+.ark{background:var(--card);width:min(620px,100%);max-height:92dvh;overflow:auto;border-radius:18px 18px 0 0;padding:18px 18px calc(20px + env(safe-area-inset-bottom))}
+.ark h2{margin:0 0 10px;font-size:21px}.ark h3{font-size:16px;margin:22px 0 6px}
+label.f{display:block;margin:12px 0 4px;font-weight:600;font-size:14px}
+input[type=text],input[type=date],input[type=time],select{width:100%;min-height:48px;font-size:17px;font-family:inherit;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 12px;-webkit-appearance:none;appearance:none}
+input[type=time]{font-size:40px;font-weight:300;min-height:72px;text-align:center}input::-webkit-date-and-time-value{text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.uge{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.chip{border:1px solid var(--line);background:none;border-radius:10px;min-height:44px;padding:6px 12px;font-size:15px}.uge .chip{padding:6px 0}.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.row{display:flex;gap:8px;margin-top:18px}.row .btn{flex:1}.to{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ol{padding-left:22px;margin:6px 0}ol li{margin:0 0 12px}code{background:var(--bg);border-radius:6px;padding:2px 7px;font-size:15px;user-select:all;-webkit-user-select:all}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:10px;padding:10px 16px;z-index:20;display:none;max-width:90vw}.toast.on{display:block}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><h1 id="ur"></h1><span class="sp"></span><button class="gear" id="gear" aria-label="Indstillinger">⚙️<small id="ver"></small></button></div>
+<p id="dato"></p>
+<div id="app"></div>
+</main>
+<div class="ov" id="ov"><div class="ark" id="ark" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+"use strict";
+const VERSION="0.1.0",$=i=>document.getElementById(i);
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const newId=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+function el(t,a,...b){const e=document.createElement(t);for(const k in a||{}){const v=a[k];if(v===null||v===undefined||v===false)continue;if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else if(k==="class")e.className=v;else if(k==="value"||k==="checked")e[k]=v;else e.setAttribute(k,v===true?"":v)}
+  for(const x of b.flat())if(x!==null&&x!==undefined&&x!==false)e.append(x);return e}
+let tt;function toast(s){const t=$("toast");t.textContent=s;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),3500)}
+let inFrame=false;try{inFrame=window.self!==window.top}catch(e){inFrame=true}
+const APP_BASE=location.origin+"/ur-app/",CLIENT_ID=APP_BASE,REDIRECT_URI=APP_BASE+"index.html";
+const authGet=()=>ls.get("ur_auth",null),authSet=a=>{try{a?localStorage.setItem("ur_auth",JSON.stringify(a)):localStorage.removeItem("ur_auth")}catch(e){}};
+function fetchT(url,opts,ms){const ac=new AbortController();const t=setTimeout(()=>ac.abort(),ms||20000);return fetch(url,Object.assign({},opts||{},{signal:ac.signal})).finally(()=>clearTimeout(t))}
+async function tokenRequest(p){const r=await fetchT("/auth/token",{method:"POST",body:new URLSearchParams(p)});if(!r.ok){const e=new Error("auth "+r.status);e.status=r.status;throw e}
+  const j=await r.json();return{access_token:j.access_token,refresh_token:j.refresh_token||p.refresh_token,expires:Date.now()+(j.expires_in||1800)*1000,clientId:p.client_id}}
+async function parentToken(){try{if(!inFrame)return null;const ha=window.parent.document.querySelector("home-assistant");const a=ha&&ha.hass&&ha.hass.auth;if(!a)return null;
+  if(a.expired)await Promise.race([a.refreshAccessToken(),new Promise((_,rej)=>setTimeout(()=>rej(new Error("timeout")),15000))]);return a.accessToken||null}catch(e){return null}}
+async function getToken(force){const pt=await parentToken();if(pt)return pt;let a=authGet();
+  if(!a){const h=ls.get("hassTokens",null);if(h&&h.refresh_token&&h.clientId)a={access_token:h.access_token,refresh_token:h.refresh_token,expires:h.expires||0,clientId:h.clientId,borrowed:true}}
+  if(!a)return null;if(!force&&a.access_token&&a.expires>Date.now()+30000)return a.access_token;
+  try{const n=await tokenRequest({grant_type:"refresh_token",refresh_token:a.refresh_token,client_id:a.clientId});if(!a.borrowed)authSet(n);return n.access_token}
+  catch(e){if(e.status===400||e.status===403){if(!a.borrowed)authSet(null);return null}throw e}}
+function startLogin(){const st=newId("s");try{localStorage.setItem("ur_state",st)}catch(e){}
+  location.href="/auth/authorize?response_type=code&client_id="+encodeURIComponent(CLIENT_ID)+"&redirect_uri="+encodeURIComponent(REDIRECT_URI)+"&state="+encodeURIComponent(st)}
+async function handleLoginReturn(){const q=new URLSearchParams(location.search);const code=q.get("code");if(!code)return;history.replaceState(null,"",location.pathname+location.hash);
+  let exp=null;try{exp=localStorage.getItem("ur_state");localStorage.removeItem("ur_state")}catch(e){}
+  if(exp&&q.get("state")!==exp){toast("Login mislykkedes – prøv igen");return}
+  try{authSet(await tokenRequest({grant_type:"authorization_code",code,client_id:CLIENT_ID}));toast("Logget ind")}catch(e){toast("Login mislykkedes – prøv igen")}}
+async function api(path,opts={},retried){const t=await getToken(retried);if(!t){const e=new Error("login");e.login=true;throw e}
+  const r=await fetchT(path,Object.assign({},opts,{headers:Object.assign({},opts.headers||{},{Authorization:"Bearer "+t})}));
+  if(r.status===401&&!retried)return api(path,opts,true);if(r.status===401){authSet(null);const e=new Error("login");e.login=true;throw e}return r}
+
+const UGE=["Man","Tir","Ons","Tor","Fre","Lør","Søn"],LANG=["mandag","tirsdag","onsdag","torsdag","fredag","lørdag","søndag"],MDR=["januar","februar","marts","april","maj","juni","juli","august","september","oktober","november","december"];
+const p2=n=>String(n).padStart(2,"0"),iso=d=>d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate()),fraIso=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
+const ud=d=>(d.getDay()+6)%7,plus=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n),kort=s=>{const d=fraIso(s);return d.getDate()+". "+MDR[d.getMonth()]+(d.getFullYear()!==new Date().getFullYear()?" "+d.getFullYear():"")};
+const clone=x=>JSON.parse(JSON.stringify(x));
+let S=ls.get("ur_cache",null),net="busy",gemmer=false,md=new Date(new Date().getFullYear(),new Date().getMonth(),1);
+
+function tik(){const n=new Date();$("ur").textContent=p2(n.getHours())+":"+p2(n.getMinutes());const t=LANG[ud(n)]+" d. "+n.getDate()+". "+MDR[n.getMonth()];$("dato").textContent=t[0].toUpperCase()+t.slice(1)}
+function dagTekst(s){const i=iso(new Date());if(s===i)return"i dag";if(s===iso(plus(new Date(),1)))return"i morgen";return LANG[ud(fraIso(s))]+" d. "+kort(s)}
+// Samme regler som logik.py på serveren.
+function grund(c,s){const u=c.undtagelser[s];if(u==="ring")return null;if(u==="fri")return"Fri";const p=c.perioder.find(p=>p.fra<=s&&s<=p.til);if(p)return p.navn||"Fri";const h=S.helligdagsdatoer[s];return h&&c.helligdage.includes(h)?S.helligdagsnavne[h]:null}
+function ringerDag(c,s){const f=grund(c,s),u=ud(fraIso(s));return c.alarmer.some(a=>a.til&&(a.dato?a.dato===s:!f&&a.dage.includes(u)))}
+function skift(c,s){if(grund(c,s)){delete c.undtagelser[s];if(grund(c,s))c.undtagelser[s]="ring"}else{delete c.undtagelser[s];if(!grund(c,s))c.undtagelser[s]="fri"}}
+
+async function hent(){try{const r=await api("/api/ur/data");if(!r.ok)throw new Error(r.status);const j=await r.json();if(!gemmer){S=j;ls.set("ur_cache",S)}net="ok"}catch(e){net=e.login?"login":"offline"}vis()}
+async function gem(fn){if(gemmer)return false;if(net!=="ok"){toast(net==="login"?"Log ind først":"Ingen forbindelse – kan ikke gemme lige nu");return false}
+  const c=clone(S.cfg);fn(c);const i=iso(plus(new Date(),-7));for(const k in c.undtagelser)if(k<i)delete c.undtagelser[k];
+  gemmer=true;try{const r=await api("/api/ur/data",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(c)});const j=await r.json();if(!r.ok)throw new Error(j.message||r.status);S=j;ls.set("ur_cache",S);return true}
+  catch(e){if(e.login)net="login";toast(e.login?"Log ind igen":"Ikke gemt: "+(e.name==="AbortError"||e instanceof TypeError?"ingen forbindelse":e.message));return false}finally{gemmer=false;vis()}}
+function koerGenvej(){const u="shortcuts://run-shortcut?name=Ur";try{(inFrame?window.top:window).location.href=u}catch(e){location.href=u}}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){tik();hent()}});
+
+function vis(){const A=$("app");A.replaceChildren();
+  if(net==="login")A.append(el("div",{class:"stat adv"},el("span",{},"Du er ikke logget ind."),el("button",{class:"btn",onclick:startLogin},"Log ind")));
+  if(!S){if(net!=="login")A.append(el("p",{class:"mut"},net==="busy"?"Henter …":"Ingen forbindelse til Home Assistant."));return}
+  if(net==="offline")A.append(el("div",{class:"stat adv"},el("span",{},"Ingen forbindelse. Du ser den sidst hentede udgave."),el("button",{class:"btn s",onclick:hent},"Prøv igen")));
+  const c=S.cfg,n=S.naeste.find(r=>r.ts*1000>Date.now());
+  A.append(el("div",{class:"naeste"},n?[el("b",{},"Ringer "+dagTekst(n.dato)+" kl. "+n.tid),n.navn&&el("div",{class:"m"},n.navn)]:el("b",{},c.alarmer.length?"Ingen alarmer de næste 60 dage":"Ingen alarmer endnu")));
+  if(n&&!c.alarmer.some(a=>a.til&&a.dato===n.dato))A.lastChild.append(el("button",{class:"btn s",style:"margin-top:8px",onclick:async()=>{if(await gem(c=>{c.undtagelser[n.dato]="fri"}))toast("Ringer ikke "+dagTekst(n.dato))}},"Spring over "+dagTekst(n.dato)));
+  if(c.alarmer.length){const st=S.status,kl=S.hentet?new Date(S.hentet*1000):null;
+    A.append(st==="aldrig"?el("div",{class:"stat adv"},el("span",{},"iPhonens ur er ikke koblet til endnu, så intet ringer."),el("button",{class:"btn",onclick:()=>ark(guide)},"Sæt op")):
+      st==="ok"?el("div",{class:"stat ok"},el("span",{},"iPhonen er opdateret · "+dagTekst(iso(kl))+" kl. "+p2(kl.getHours())+":"+p2(kl.getMinutes()))):
+      el("div",{class:"stat adv"},el("span",{},"iPhonen mangler dine ændringer."),el("button",{class:"btn",onclick:koerGenvej},"Opdater iPhone")))}
+
+  A.append(el("h2",{},"Alarmer",el("button",{class:"btn s",onclick:()=>ark(()=>alarmArk(null))},"Ny alarm")));
+  for(const a of c.alarmer)A.append(el("div",{class:"al"+(a.til?"":" fra")},el("button",{class:"t",onclick:()=>ark(()=>alarmArk(a))},el("span",{class:"kl"},a.tid),el("small",{},[a.navn,a.dato?"Kun "+dagTekst(a.dato):dageTekst(a.dage)].filter(Boolean).join(" · "))),
+    el("label",{class:"sw"},el("input",{type:"checkbox",role:"switch",checked:a.til,"aria-label":"Alarm "+a.tid,onchange:e=>{const v=e.target.checked;gem(c=>{c.alarmer.find(x=>x.id===a.id).til=v})}}),el("i"))));
+  if(!c.alarmer.length)A.append(el("p",{class:"mut"},"Tryk på Ny alarm for at stille den første."));
+
+  A.append(el("h2",{},"Ringer ikke",el("button",{class:"btn s",onclick:()=>ark(()=>periodeArk(null))},"Ny periode")));
+  const g=el("div",{class:"kal"});UGE.forEach(u=>g.append(el("span",{},u)));const i=iso(new Date());
+  for(let k=0;k<ud(md);k++)g.append(el("span"));
+  for(let d=md;d.getMonth()===md.getMonth();d=plus(d,1)){const s=iso(d),f=grund(c,s),r=ringerDag(c,s);
+    g.append(el("button",{class:"d"+(f?" fri":"")+(r?" ring":"")+(s===i?" idag":""),disabled:s<i,"aria-label":dagTekst(s)+(f?", ringer ikke: "+f:r?", ringer":", ingen alarm"),onclick:async()=>{if(await gem(c=>skift(c,s))){const f=grund(S.cfg,s);toast(f?"Ringer ikke "+dagTekst(s):ringerDag(S.cfg,s)?"Ringer "+dagTekst(s):"Fridag fjernet")}}},String(d.getDate())))}
+  const nu1=new Date(new Date().getFullYear(),new Date().getMonth(),1);
+  A.append(el("div",{class:"mnav"},el("button",{"aria-label":"Forrige måned",disabled:md<=nu1,style:md<=nu1?"opacity:.3":null,onclick:()=>{md=new Date(md.getFullYear(),md.getMonth()-1,1);vis()}},"‹"),el("b",{},MDR[md.getMonth()]+" "+md.getFullYear()),el("button",{"aria-label":"Næste måned",onclick:()=>{md=new Date(md.getFullYear(),md.getMonth()+1,1);vis()}},"›")),
+    g,el("p",{class:"leg"},el("i"),"ringer",el("em"),"ringer ikke. Tryk på en dag for at skifte."));
+  for(const p of c.perioder.filter(p=>p.til>=i))A.append(el("div",{class:"li"},el("button",{class:"t",onclick:()=>ark(()=>periodeArk(p))},p.navn||"Fri",el("small",{},kort(p.fra)+" til "+kort(p.til)))));
+  const h=Object.keys(S.helligdagsnavne).filter(k=>c.helligdage.includes(k)).length;
+  A.append(el("div",{class:"li"},el("button",{class:"t",onclick:()=>ark(helligArk)},"Helligdage",el("small",{},h+" valgt, hvor uret ikke ringer"))));
+}
+function dageTekst(d){const k=d.join("");return k==="0123456"?"Hver dag":k==="01234"?"Hverdage":k==="56"?"Weekend":d.map(x=>UGE[x].toLowerCase()).join(", ")}
+
+let sidste=null;
+function ark(fn){sidste=sidste||document.activeElement;$("ark").replaceChildren(...[fn()].flat().filter(Boolean));$("ov").classList.add("on");$("ark").scrollTop=0;document.body.style.overflow="hidden"}
+function luk(){$("ov").classList.remove("on");document.body.style.overflow="";if(sidste&&sidste.isConnected)sidste.focus();sidste=null}
+$("ov").addEventListener("click",e=>{if(e.target===$("ov"))luk()});document.addEventListener("keydown",e=>{if(e.key==="Escape")luk()});
+const knapper=(ok,fn)=>el("div",{class:"row"},el("button",{class:"btn s",onclick:luk},"Annuller"),el("button",{class:"btn",onclick:fn},ok));
+function sletKnap(t,fn){let k=false;const b=el("button",{class:"btn slet",style:"width:100%;margin-top:8px",onclick:async()=>{if(!k){k=true;b.textContent="Tryk igen for at slette";setTimeout(()=>{k=false;b.textContent=t},4000);return}if(await gem(fn))luk()}},t);return b}
+
+function alarmArk(a){let dage=new Set(a?a.dage:[0,1,2,3,4]),engang=!!(a&&a.dato);if(engang)dage=new Set([0,1,2,3,4]);
+  const tid=el("input",{type:"time",id:"f1",value:a?a.tid:"06:00"}),navn=el("input",{type:"text",id:"f2",maxlength:60,value:a?a.navn:""}),dato=el("input",{type:"date",id:"f3",min:iso(new Date()),value:engang?a.dato:iso(plus(new Date(),1))});
+  const u=el("div",{class:"uge"},UGE.map((n,i)=>el("button",{class:"chip","aria-pressed":String(dage.has(i)),onclick:e=>{dage.has(i)?dage.delete(i):dage.add(i);e.target.setAttribute("aria-pressed",String(dage.has(i)))}},n)));
+  const d=el("div",{},dato,el("p",{class:"mut"},"Ringer den dato, også hvis det er en fridag."));
+  const b1=el("button",{class:"chip",onclick:()=>sk(false)},"Bestemte ugedage"),b2=el("button",{class:"chip",onclick:()=>sk(true)},"Kun én gang");
+  function sk(x){engang=x;b1.setAttribute("aria-pressed",String(!x));b2.setAttribute("aria-pressed",String(x));u.style.display=x?"none":"";d.style.display=x?"":"none"}sk(engang);
+  return[el("h2",{},a?"Ret alarm":"Ny alarm"),el("label",{class:"f",for:"f1"},"Tidspunkt"),tid,el("label",{class:"f",for:"f2"},"Navn (valgfrit)"),navn,el("label",{class:"f"},"Hvornår"),el("div",{class:"chips",style:"margin-bottom:10px"},b1,b2),u,d,
+    knapper("Gem",async()=>{if(!tid.value)return toast("Vælg et tidspunkt");if(engang?!dato.value:!dage.size)return toast(engang?"Vælg en dato":"Vælg mindst én ugedag");
+      const ny={id:a?a.id:newId("a"),tid:tid.value.slice(0,5),navn:navn.value.trim(),dage:engang?[]:[...dage].sort(),dato:engang?dato.value:null,til:true};
+      if(await gem(c=>{c.alarmer=c.alarmer.filter(x=>x.id!==ny.id).concat(ny)}))luk()}),
+    a&&sletKnap("Slet alarm",c=>{c.alarmer=c.alarmer.filter(x=>x.id!==a.id)})]}
+function periodeArk(p){const i=iso(new Date()),fra=el("input",{type:"date",id:"p1",value:p?p.fra:i}),til=el("input",{type:"date",id:"p2",value:p?p.til:i}),navn=el("input",{type:"text",id:"p3",maxlength:60,value:p?p.navn:"",placeholder:"Fx Sommerferie"});
+  fra.addEventListener("change",()=>{if(til.value<fra.value)til.value=fra.value});
+  return[el("h2",{},p?"Ret periode":"Uret ringer ikke fra og med"),el("div",{class:"to"},el("div",{},el("label",{class:"f",for:"p1"},"Første dag"),fra),el("div",{},el("label",{class:"f",for:"p2"},"Sidste dag"),til)),el("label",{class:"f",for:"p3"},"Navn (valgfrit)"),navn,
+    knapper("Gem",async()=>{if(!fra.value||!til.value)return toast("Vælg begge datoer");if(til.value<fra.value)return toast("Sidste dag ligger før første dag");
+      const ny={id:p?p.id:newId("p"),fra:fra.value,til:til.value,navn:navn.value.trim()};if(await gem(c=>{c.perioder=c.perioder.filter(x=>x.id!==ny.id).concat(ny)}))luk()}),
+    p&&sletKnap("Slet periode",c=>{c.perioder=c.perioder.filter(x=>x.id!==p.id)})]}
+function helligArk(){const v=new Set(S.cfg.helligdage);return[el("h2",{},"Helligdage"),el("p",{class:"mut"},"Uret ringer ikke på de markerede dage."),el("div",{class:"chips"},Object.entries(S.helligdagsnavne).map(([k,n])=>el("button",{class:"chip","aria-pressed":String(v.has(k)),onclick:e=>{v.has(k)?v.delete(k):v.add(k);e.target.setAttribute("aria-pressed",String(v.has(k)))}},n))),
+  knapper("Gem",async()=>{if(await gem(c=>{c.helligdage=[...v]}))luk()})]}
+function kopi(t){return el("button",{class:"btn s",style:"min-height:36px;padding:4px 10px;margin-left:8px",onclick:async()=>{try{await navigator.clipboard.writeText(t);toast("Kopieret")}catch(e){toast("Hold fingeren på teksten for at kopiere")}}},"Kopiér")}
+function guide(){const L=(...x)=>el("li",{},...x),B=t=>el("b",{},t),C=t=>[el("code",{},t),kopi(t)];
+  return[el("h2",{},"Kobl iPhonens ur til"),el("p",{class:"mut"},"Gøres én gang. Navnene i Genveje kan afvige lidt fra dem her."),
+  el("h3",{},"1. Tillad sletning uden spørgsmål"),el("p",{},"Indstillinger → Apps → Genveje → Avanceret → slå ",B("Tillad sletning uden bekræftelse")," til. Ellers kan de gamle alarmer ikke ryddes om natten."),
+  el("h3",{},"2. Lav genvejen"),el("p",{},"Åbn Genveje, tryk + og kald den ",B("Ur"),". Tilføj handlingerne i denne rækkefølge:"),
+  el("ol",{},L(B("Home Assistant: Udfør handling")," (Perform action). Vælg ",...C("ur.hent")),
+    L(B("Find alarmer"),". Tilføj filteret: Etiket er ",...C("Ur-app")),
+    L(B("Slet alarmer"),". Den skal slette alarmerne fra trin 2."),
+    L(B("Match tekst"),". Mønster: ",...C("\\d\\d:\\d\\d")," Teksten skal være resultatet fra trin 1."),
+    L(B("Gentag for hvert")," element i Match."),
+    L(B("Opret alarm"),", lagt ind i gentagelsen. Tid: Gentaget element. Etiket: ",...C("Ur-app"))),
+  el("h3",{},"3. Prøv den"),el("p",{},"Stil en alarm her i appen, og kør genvejen med knappen herunder. Sig ja til det, iPhonen spørger om. Se efter i Apples Ur-app, at alarmen er der."),el("button",{class:"btn",onclick:koerGenvej},"Kør genvejen Ur"),
+  el("h3",{},"4. Lad den køre selv"),el("p",{},"Genveje → Automatisering → + → Tidspunkt på dagen → ",B("21:00"),", dagligt, ",B("Kør straks"),". Vælg genvejen Ur. Lav en magen til kl. ",B("03:00")," som ekstra sikkerhed."),
+  el("p",{class:"mut"},"Ændrer du noget efter 21, så tryk på Opdater iPhone på forsiden. Slet først din gamle alarm, når du har set det virke et par dage."),
+  el("div",{class:"row"},el("button",{class:"btn s",onclick:luk},"Luk"))]}
+function indst(){const s=el("select",{id:"n1",onchange:async e=>{const v=e.target.value;if(await gem(c=>{c.notify=v}))toast("Gemt")}},el("option",{value:""},"Ingen besked"),S.telefoner.map(t=>el("option",{value:t,selected:t===S.cfg.notify},t.replace("mobile_app_","").replace(/_/g," "))));
+  const l=location.origin+"/ur-start";
+  return[el("h2",{},"Indstillinger"),el("button",{class:"btn s",style:"width:100%",onclick:()=>ark(guide)},"Sådan kobles iPhonens ur til"),
+  el("label",{class:"f",for:"n1"},"Advar mig på"),s,el("p",{class:"mut"},"Du får besked kl. 21:30, hvis iPhonen ikke har hentet de rigtige alarmer til næste morgen."),
+  el("h3",{},"Del med andre"),el("p",{class:"mut"},"Hver Home Assistant-bruger har sine egne alarmer og fridage."),el("p",{},el("code",{},l),kopi(l)),
+  el("p",{class:"mut"},"Version v"+VERSION),el("div",{class:"row"},el("button",{class:"btn s",onclick:luk},"Luk"))]}
+$("gear").addEventListener("click",()=>{if(S)ark(indst)});$("ver").textContent="v"+VERSION;
+tik();setInterval(tik,1000);setInterval(()=>{if(!document.hidden&&!$("ov").classList.contains("on"))hent()},60000);vis();
+(async()=>{await handleLoginReturn();await hent()})();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>

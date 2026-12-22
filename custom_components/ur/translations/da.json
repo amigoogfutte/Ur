@@ -1,0 +1,19 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Ur",
+        "description": "Vækkeur med datoer, hvor det ikke skal ringe. Appen findes i sidemenuen under Ur."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Ur er allerede sat op."
+    }
+  },
+  "services": {
+    "hent": {
+      "name": "Hent alarmer til iPhone",
+      "description": "Giver de tidspunkter, der skal ringe det næste døgn. Bruges af genvejen Ur på iPhonen."
+    }
+  }
+}
