@@ -165,3 +165,11 @@ def boer_advare(cfg: dict, tz: tzinfo, hentet: dict | None, nu: float, timer: in
     til = nu + timer * 3600
     skal = {r["ts"] for r in ringer(cfg, tz, nu, til)}
     return skal != {t for t in hentet["ringer"] if nu < t <= til}
+
+
+def morgenalarm(cfg: dict, tz: tzinfo, dag: date) -> int | None:
+    """Dagens første ringning før kl. 12 som epoch-sekunder. En alarm om eftermiddagen gør ikke dagen til en tidlig dag."""
+    fra = datetime.combine(dag, time(0), tz).timestamp() - 1
+    til = datetime.combine(dag, time(11, 59), tz).timestamp()
+    r = ringer(cfg, tz, fra, til)
+    return r[0]["ts"] if r else None

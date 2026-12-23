@@ -68,7 +68,7 @@ ol{padding-left:22px;margin:6px 0}ol li{margin:0 0 12px}code{background:var(--bg
 <div class="toast" id="toast" role="status"></div>
 <script>
 "use strict";
-const VERSION="0.1.0",$=i=>document.getElementById(i);
+const VERSION="0.2.0",$=i=>document.getElementById(i);
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const newId=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 function el(t,a,...b){const e=document.createElement(t);for(const k in a||{}){const v=a[k];if(v===null||v===undefined||v===false)continue;if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else if(k==="class")e.className=v;else if(k==="value"||k==="checked")e[k]=v;else e.setAttribute(k,v===true?"":v)}

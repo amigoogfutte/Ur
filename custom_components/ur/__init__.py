@@ -25,10 +25,12 @@ from homeassistant.helpers.event import async_track_time_change
 from homeassistant.util import dt as dt_util
 
 from . import logik
+from .vagt import Vagt
 from .const import APP_URL, DOMAIN, MAX_BODY_BYTES, PANEL_URL_PATH, STORAGE_DIR
 
 _LOGGER = logging.getLogger(__name__)
 WWW = Path(__file__).parent / "www"
+PLATFORMS = ["binary_sensor", "sensor"]
 _USER_RE = re.compile(r"^[A-Za-z0-9]{8,64}$")
 
 
@@ -121,6 +123,9 @@ class DataView(HomeAssistantView):
             d = await self.hass.async_add_executor_job(self.store.opdater, request["hass_user"].id, "cfg", cfg)
         except (OSError, ValueError):
             return self.json_message("Kunne ikke gemme", 500)
+        vagt = self.hass.data.get(DOMAIN, {}).get("vagt")
+        if vagt:
+            await vagt.saet(request["hass_user"].id, cfg)
         return self._svar(d)
 
 
@@ -146,6 +151,13 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         for view in (DataView(hass, store), AppRedirectView()):
             hass.http.register_view(view)
         data["http_registered"] = True
+
+    vagt = data["vagt"] = Vagt(hass)
+    for uid, d in (await hass.async_add_executor_job(store.alle)).items():
+        if d.get("cfg"):
+            await vagt.saet(uid, logik.rens(d["cfg"]))
+    entry.async_on_unload(vagt.start())
+    await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
 
     async def hent(call: ServiceCall) -> dict:
         """Fejler hellere end at svare tomt: så stopper genvejen, før den sletter de gamle alarmer."""
@@ -197,6 +209,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
+    if not await hass.config_entries.async_unload_platforms(entry, PLATFORMS):
+        return False
+    hass.data[DOMAIN].pop("vagt", None)
     hass.services.async_remove(DOMAIN, "hent")
     frontend.async_remove_panel(hass, PANEL_URL_PATH)
     return True
